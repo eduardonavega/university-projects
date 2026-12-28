@@ -1,0 +1,45 @@
+# University Projects
+
+Smaller projects from my BSc in Informatics Engineering at the University of Coimbra, by **Eduardo Navega**. Code comments and program output are in Portuguese.
+
+| Project | Description | Tech | Course |
+|---|---|---|---|
+| [`patient-manager`](patient-manager) | Console app that stores patients and their clinical records in linked lists, with file persistence and input validation. By Eduardo Navega and Tiago Silva | C | Procedural Programming, 2023/24 |
+| [`poofs-invoicing`](poofs-invoicing) | Clients, products and invoices, with VAT rules by region and product type | Java | Object-Oriented Programming, 2024/25 |
+| [`deichain`](deichain) | Blockchain simulation: miner threads compete through proof of work, validator processes check the blocks, and a statistics process reports the results | C, POSIX threads, System V IPC, OpenSSL | Operating Systems, 2024/25 |
+| [`powerudp`](powerudp) | Reliable messaging over UDP: acknowledgements, retransmission, backoff and configuration by multicast | C, sockets, Docker | 2024/25 |
+| [`jpeg-codec`](jpeg-codec) | JPEG-style pipeline: YCbCr conversion, chroma subsampling, 8x8 DCT, quantisation and DPCM, with the matching decoder | Python, NumPy, SciPy, OpenCV | 2024/25 |
+
+## Run
+
+```bash
+cd patient-manager && gcc -Wall projeto.c lista_projeto.c -o gestor && ./gestor
+```
+
+```bash
+cd poofs-invoicing && javac -encoding UTF-8 -d out Projeto/*.java && java -cp out Projeto.POOFSApp
+```
+
+```bash
+cd deichain && make && ./Controller
+```
+
+In a second terminal, start one or more transaction generators with the reward (1 to 3) and the interval in milliseconds:
+
+```bash
+cd deichain && ./TxGen 1 200
+```
+
+Press `Ctrl+C` in the Controller to stop. `kill -USR1 <controller pid>` writes the ledger and the statistics to `DEIChain_log.txt` at any moment. `config.cfg` holds the number of miners, the pool size, the transactions per block and the ledger capacity.
+
+```bash
+cd powerudp && docker compose up --build
+```
+
+This starts the registration server, the multicast configuration server and two clients that exchange messages. The second client drops 30% of its packets to show the retransmissions.
+
+```bash
+cd jpeg-codec && pip install -r requirements.txt && python main.py photo.bmp
+```
+
+The codec shows each stage as a plot. Entropy coding is not implemented, so the final `.jpg` files are written by OpenCV.

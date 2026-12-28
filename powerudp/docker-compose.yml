@@ -1,0 +1,44 @@
+x-node: &node
+  build: .
+  image: powerudp
+  init: true
+
+services:
+  server:
+    <<: *node
+    command: ["stdbuf", "-oL", "./servidor"]
+    networks:
+      powerudp:
+        ipv4_address: 172.28.0.2
+
+  multicast:
+    <<: *node
+    command: ["stdbuf", "-oL", "./multicast_servidor"]
+    depends_on: [server]
+    networks:
+      powerudp:
+        ipv4_address: 172.28.0.3
+
+  client1:
+    <<: *node
+    command: ["stdbuf", "-oL", "./cliente1", "172.28.0.2", "172.28.0.5"]
+    restart: on-failure
+    depends_on: [server]
+    networks:
+      powerudp:
+        ipv4_address: 172.28.0.4
+
+  client2:
+    <<: *node
+    command: ["stdbuf", "-oL", "./cliente2", "172.28.0.2", "172.28.0.4", "30"]
+    restart: on-failure
+    depends_on: [server]
+    networks:
+      powerudp:
+        ipv4_address: 172.28.0.5
+
+networks:
+  powerudp:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

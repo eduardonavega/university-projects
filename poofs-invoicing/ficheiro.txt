@@ -1,0 +1,21 @@
+CLIENTES
+João Silva;123456789;Continente
+Maria Oliveira;987654321;Madeira
+Pedro Santos;456789123;Açores
+
+FATURAS
+1;123456789;2024-12-01;A001,2;F001,3
+2;987654321;2024-12-05;A002,1;F002,2
+3;456789123;2024-12-10;A001,5;F003,1
+4;123456789;2024-12-07;A003,10;F004,3
+
+PRODUTOS_ALIMENTARES
+A001;Arroz;Arroz branco de grão longo;100;1.5;false;reduzida;ISO22000,FSSC22000
+A002;Feijão;Feijão verde enlatado;50;2.0;false;normal;
+A003;Atum;Atum em conserva;80;1.8;false;intermediária;enlatados
+
+PRODUTOS_FARMACEUTICOS
+F001;Aspirina;Analgésico;100;0.5;true;Dr. João Ferreira
+F002;Paracetamol;Antitérmico;50;1.0;false;bem-estar
+F003;Xarope;Xarope para tosse;30;2.5;true;Dr. Paula Silva
+F004;Pomada;Pomada hidratante;20;3.0;false;beleza
