@@ -5,7 +5,7 @@ Smaller projects from my BSc in Informatics Engineering at the University of Coi
 | Project | Description | Tech | Course |
 |---|---|---|---|
 | [`patient-manager`](patient-manager) | Console app that stores patients and their clinical records in linked lists, with file persistence and input validation. By Eduardo Navega and Tiago Silva | C | Procedural Programming, 2023/24 |
-| [`poofs-invoicing`](poofs-invoicing) | Clients, products and invoices, with VAT rules by region and product type | Java | Object-Oriented Programming, 2024/25 |
+| [`poofs-invoicing`](poofs-invoicing) | Clients, products and invoices, with VAT rules by region and product type. By Eduardo Navega and Paulo Oliveira | Java | Object-Oriented Programming, 2024/25 |
 | [`deichain`](deichain) | Blockchain simulation: miner threads compete through proof of work, validator processes check the blocks, and a statistics process reports the results | C, POSIX threads, System V IPC, OpenSSL | Operating Systems, 2024/25 |
 | [`powerudp`](powerudp) | Reliable messaging over UDP: acknowledgements, retransmission, backoff and configuration by multicast | C, sockets, Docker | 2024/25 |
 | [`guess-the-number`](guess-the-number) | Two Arduinos linked by serial: one picks a 5-bit number and the other sends the guesses, with three attempts per round. By Eduardo Navega and Tiago Silva | Arduino, C++ | Information Technology, 2023/24 |
@@ -95,6 +95,12 @@ Transactions validated: 30
 ### POOFS invoicing
 
 ![Class diagram](poofs-invoicing/docs/class-diagram.png)
+
+[Course report, in Portuguese](poofs-invoicing/docs/report.pt.pdf)
+
+### Patient manager
+
+[Course report, in Portuguese](patient-manager/docs/report.pt.pdf)
 
 ### Guess the number
 
