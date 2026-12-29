@@ -57,3 +57,49 @@ Open the Arduino sketches in the Arduino IDE and upload them to an Uno:
 
 - **guess-the-number**: LEDs on pins 8 to 12 of both boards. The primary has its button on pin 7. The secondary has the increment button on pin 7 and the guess button on pin 6. Connect TX to RX in both directions and join the grounds. Disconnect the serial wires while uploading.
 - **ardugotchi**: LEDs on pins 11 (food), 12 (play) and 13 (sleep), buttons on pins 2, 3 and 4 in the same order. The light sensor goes from A0 to ground, with a 10 kΩ resistor from A0 to 5 V. Times run 10 times faster than in the assignment.
+
+## Results and diagrams
+
+### Search trees
+
+Average insertion time of 1,000,000 keys and number of rotations, over 4 runs.
+
+| Keys | AVL | Red-black | Treap |
+|---|---:|---:|---:|
+| Ascending, 5% repeated | 0.19 s, 949,980 | 0.21 s, 949,963 | 0.12 s, 949,985 |
+| Descending, 5% repeated | 0.14 s, 949,980 | 0.18 s, 949,963 | 0.16 s, 949,985 |
+| Random, 5% repeated | 0.81 s, 663,841 | 0.70 s, 554,369 | 0.86 s, 1,899,350 |
+| Random, 90% repeated | 0.22 s, 69,724 | 0.20 s, 58,442 | 0.41 s, 200,826 |
+
+### JPEG codec
+
+Original image, quality 75 and quality 10:
+
+![Original image and two quality levels](jpeg-codec/docs/quality.png)
+
+### DEIChain
+
+End of a short simulation with 5 miners:
+
+```text
+Miner 1: 0 valid, 3 invalid, 0 credits
+Miner 2: 0 valid, 3 invalid, 0 credits
+Miner 3: 1 valid, 2 invalid, 10 credits
+Miner 4: 1 valid, 2 invalid, 10 credits
+Miner 5: 1 valid, 2 invalid, 10 credits
+Blocks checked: 15 (3 valid, 12 invalid)
+Blocks in the ledger: 3
+Transactions validated: 30
+```
+
+### POOFS invoicing
+
+![Class diagram](poofs-invoicing/docs/class-diagram.png)
+
+### Guess the number
+
+![Circuit with two Arduino boards](guess-the-number/docs/circuit.png)
+
+### Ardugotchi
+
+![Ardugotchi circuit](ardugotchi/docs/circuit.png)
