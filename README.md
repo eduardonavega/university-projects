@@ -100,6 +100,10 @@ Transactions validated: 30
 
 ![Circuit with two Arduino boards](guess-the-number/docs/circuit.png)
 
+[Course report, in Portuguese](guess-the-number/docs/report.pt.pdf)
+
 ### Ardugotchi
 
 ![Ardugotchi circuit](ardugotchi/docs/circuit.png)
+
+[Course report, in Portuguese](ardugotchi/docs/report.pt.pdf). The gaps listed there are fixed in this version.
