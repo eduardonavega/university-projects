@@ -8,6 +8,9 @@ Smaller projects from my BSc in Informatics Engineering at the University of Coi
 | [`poofs-invoicing`](poofs-invoicing) | Clients, products and invoices, with VAT rules by region and product type | Java | Object-Oriented Programming, 2024/25 |
 | [`deichain`](deichain) | Blockchain simulation: miner threads compete through proof of work, validator processes check the blocks, and a statistics process reports the results | C, POSIX threads, System V IPC, OpenSSL | Operating Systems, 2024/25 |
 | [`powerudp`](powerudp) | Reliable messaging over UDP: acknowledgements, retransmission, backoff and configuration by multicast | C, sockets, Docker | 2024/25 |
+| [`guess-the-number`](guess-the-number) | Two Arduinos linked by serial: one picks a 5-bit number and the other sends the guesses, with three attempts per round. By Eduardo Navega and Tiago Silva | Arduino, C++ | Information Technology, 2023/24 |
+| [`ardugotchi`](ardugotchi) | Virtual pet with buttons, LEDs and a light sensor. It gets hungry, bored and sleepy, and late care costs points. By Eduardo Navega and Tiago Silva | Arduino, C++ | Information Technology, 2023/24 |
+| [`search-trees`](search-trees) | AVL, red-black tree and treap, compared with a plain binary tree on insertion time and rotations | Java | Algorithms and Data Structures, 2024/25 |
 | [`jpeg-codec`](jpeg-codec) | JPEG-style pipeline: YCbCr conversion, chroma subsampling, 8x8 DCT, quantisation and DPCM, with the matching decoder | Python, NumPy, SciPy, OpenCV | 2024/25 |
 
 ## Run
@@ -39,7 +42,18 @@ cd powerudp && docker compose up --build
 This starts the registration server, the multicast configuration server and two clients that exchange messages. The second client drops 30% of its packets to show the retransmissions.
 
 ```bash
+cd search-trees && javac -encoding UTF-8 -d out *.java && java -cp out Main 5000 1000000 1
+```
+
+The arguments are the number of keys for the binary tree, the number for the other trees, and the repetitions. The binary tree is filled level by level and searches every node, so its time grows with the square of the keys.
+
+```bash
 cd jpeg-codec && pip install -r requirements.txt && python main.py photo.bmp
 ```
 
 The codec shows each stage as a plot. Entropy coding is not implemented, so the final `.jpg` files are written by OpenCV.
+
+Open the Arduino sketches in the Arduino IDE and upload them to an Uno:
+
+- **guess-the-number**: LEDs on pins 8 to 12 of both boards. The primary has its button on pin 7. The secondary has the increment button on pin 7 and the guess button on pin 6. Connect TX to RX in both directions and join the grounds. Disconnect the serial wires while uploading.
+- **ardugotchi**: LEDs on pins 11 (food), 12 (play) and 13 (sleep), buttons on pins 2, 3 and 4 in the same order. The light sensor goes from A0 to ground, with a 10 kΩ resistor from A0 to 5 V. Times run 10 times faster than in the assignment.
